@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nexora — Kadim Hikâyeler, Modern Strateji</title>
+<meta name="description" content="Nexora; epik anlatıları ve servet/zihniyet derslerini kısa, sinematik videolara dönüştürür. Her gün yeni bir bölüm." />
+<meta name="theme-color" content="#050b09" />
+<link rel="icon" href="assets/avatar.png" />
+<link rel="apple-touch-icon" href="assets/avatar.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Nexora — Kadim Hikâyeler, Modern Strateji" />
+<meta property="og:description" content="Epik anlatılar ve servet/zihniyet dersleri. Kısa, sinematik videolar." />
+<meta property="og:image" content="assets/banner.png" />
+<meta property="og:url" content="https://fletchersozche.github.io/nexora/" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#050b09;
+    --bg2:#071511;
+    --panel:rgba(255,255,255,.035);
+    --line:rgba(216,179,106,.22);
+    --gold:#dcb977;
+    --gold-2:#f0d9a6;
+    --mint:#4fe0b0;
+    --text:#e9efec;
+    --muted:#9fb0a9;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+
+  /* arka plan isigi */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 500px at 18% 8%, rgba(79,224,176,.10), transparent 60%),
+      radial-gradient(760px 520px at 84% 0%, rgba(220,185,119,.10), transparent 62%),
+      radial-gradient(900px 700px at 50% 110%, rgba(79,224,176,.06), transparent 60%);
+  }
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:3px 3px;mix-blend-mode:overlay}
+
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom, rgba(5,11,9,.86), rgba(5,11,9,.35));
+    border-bottom:1px solid rgba(216,179,106,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:74px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px rgba(216,179,106,.45)}
+  .brand b{font-family:var(--serif);font-weight:600;letter-spacing:.22em;font-size:19px;color:var(--gold-2)}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--gold-2)}
+  .nav-cta{border:1px solid var(--line);padding:9px 16px;border-radius:999px;color:var(--gold-2);font-size:13.5px}
+  .nav-cta:hover{background:rgba(216,179,106,.09)}
+
+  main{position:relative;z-index:1}
+  section{padding:96px 0}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* HERO */
+  .hero{padding:86px 0 70px;text-align:center;position:relative}
+  .hero-emblem{width:132px;height:132px;border-radius:50%;margin:0 auto 26px;
+    box-shadow:0 0 0 1px rgba(216,179,106,.4), 0 30px 80px rgba(79,224,176,.12);
+    animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+    border-radius:999px;padding:7px 15px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7.2vw,76px);line-height:1.03;
+    margin:24px 0 0;letter-spacing:-.01em}
+  h1 .gold{background:linear-gradient(100deg,#b98d45 0%,#f3dfb1 42%,#d8b36a 70%,#a97c3c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{max-width:620px;margin:22px auto 0;color:var(--muted);font-size:clamp(16px,2.1vw,19px)}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+    font-size:15px;font-weight:600;letter-spacing:.01em;transition:transform .18s ease, box-shadow .18s ease, background .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{color:#1b1305;background:linear-gradient(180deg,#f2dcae,#d3ab63);
+    box-shadow:0 14px 34px rgba(211,171,99,.22)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{background:rgba(216,179,106,.08)}
+  .hero-note{margin-top:26px;display:flex;gap:10px;justify-content:center;align-items:center;
+    color:#7f938b;font-size:13px;letter-spacing:.06em}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .sep{opacity:.4}
+
+  /* KARTLAR */
+  .sec-head{max-width:660px;margin-bottom:44px}
+  .sec-head .eyebrow{color:var(--gold);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,44px);
+    line-height:1.12;margin:10px 0 12px}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{position:relative;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:30px 26px 28px;
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    overflow:hidden;transition:transform .25s ease, border-color .25s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(216,179,106,.34)}
+  .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    border:1px solid rgba(79,224,176,.3);background:rgba(79,224,176,.08);color:var(--mint);margin-bottom:20px}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 8px;color:var(--gold-2)}
+  .card p{margin:0;color:var(--muted);font-size:15.4px}
+  .card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(79,224,176,.10), transparent 65%);pointer-events:none}
+
+  /* PLATFORMLAR */
+  .band{border-top:1px solid rgba(216,179,106,.14);border-bottom:1px solid rgba(216,179,106,.14);
+    background:linear-gradient(180deg, rgba(216,179,106,.045), rgba(0,0,0,0))}
+  .plats{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:76px 0}
+  .plats h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.2vw,42px);margin:0 0 12px}
+  .plats p{color:var(--muted);margin:0;max-width:440px}
+  .plat-list{display:grid;gap:12px}
+  .plat{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;
+    background:rgba(255,255,255,.022);transition:border-color .2s ease, background .2s ease}
+  .plat:hover{border-color:rgba(216,179,106,.35);background:rgba(216,179,106,.06)}
+  .plat .left{display:flex;align-items:center;gap:13px}
+  .plat .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+  .plat b{display:block;font-size:15px;font-weight:600}
+  .plat small{color:var(--muted);font-size:12.8px}
+  .plat .arrow{color:var(--gold);opacity:.8}
+
+  /* FOOTER */
+  footer{border-top:1px solid rgba(255,255,255,.06);padding:46px 0 54px;color:#7f938b;font-size:13.5px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot .brand b{font-size:15px}
+  .foot-links{display:flex;gap:18px}
+  .foot-links a:hover{color:var(--gold-2)}
+
+  @media (max-width:860px){
+    section{padding:70px 0}
+    .grid{grid-template-columns:1fr}
+    .plats{grid-template-columns:1fr;gap:28px;padding:60px 0}
+    .nav-links{display:none}
+    .hero{padding:64px 0 46px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grain"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Nexora ana sayfa">
+      <img src="assets/avatar.png" alt="Nexora amblem" />
+      <b>NEXORA</b>
+    </a>
+    <nav class="nav-links">
+      <a href="#anlattiklarimiz">Anlattıklarımız</a>
+      <a href="#platformlar">Platformlar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="nav-cta" href="https://www.instagram.com/wealthos.tr/" target="_blank" rel="noopener">Takip et</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <img class="hero-emblem" src="assets/emblem.png" alt="Nexora" />
+    <span class="kicker"><span class="dot"></span> Her gün yeni bir bölüm</span>
+    <h1>Kadim hikâyeler.<br /><span class="gold">Modern strateji.</span></h1>
+    <p class="lede">Epik anlatıları ve servet/zihniyet derslerini kısa, sinematik videolara dönüştürüyoruz. Eski dünyanın bilgeliği, bugünün kararları için.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.instagram.com/wealthos.tr/" target="_blank" rel="noopener">
+        Instagram'da izle
+      </a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@nexoratr2026" target="_blank" rel="noopener">
+        YouTube Shorts
+      </a>
+    </div>
+    <div class="hero-note">
+      <span>Türkçe</span><span class="sep">·</span>
+      <span>Sinematik anlatım</span><span class="sep">·</span>
+      <span>1 bölüm / gün</span>
+    </div>
+  </section>
+
+  <section id="anlattiklarimiz" class="wrap reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Nexora ne anlatır?</div>
+      <h2>İki dünya, tek ders: güç ve sabır.</h2>
+      <p>Her video tek bir fikrin etrafında kurulur — bir hikâye, bir strateji, bir zihniyet.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Epik Hikâyeler</h3>
+        <p>Tahtlar, ihanetler ve sürgünden dönen ordular. Kadim anlatının sinematik karşılığı.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg></div>
+        <h3>Servet Stratejileri</h3>
+        <p>Sıfırdan imparatorluk kuranların kararları: risk, sermaye, zamanlama ve sabır.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a7 7 0 1 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="11" r="2.4"/></svg></div>
+        <h3>Zihniyet Dersleri</h3>
+        <p>Baskı altında düşünmek, kalabalığa rağmen karar vermek ve uzun oyunu görmek.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="platformlar" class="band">
+    <div class="wrap plats reveal">
+      <div>
+        <h2>Bizi burada bul.</h2>
+        <p>Aynı bölüm, üç platformda. Kısa videolar; uzun vadeli bir anlatı.</p>
+      </div>
+      <div class="plat-list">
+        <a class="plat" href="https://www.instagram.com/wealthos.tr/" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span><b>Instagram</b><small>@wealthos.tr · Reels</small></span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="plat" href="https://www.facebook.com/reel/1800502267695846/" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4.5h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v3.5h2.5V21H13v-6.5h3l.5-3.5H13V9.3c0-.8.4-1.3 1-1.3Z"/></svg></span>
+            <span><b>Facebook</b><small>Nexora · Reels</small></span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="plat" href="https://www.youtube.com/@nexoratr2026" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg></span>
+            <span><b>YouTube</b><small>@nexoratr2026 · Shorts</small></span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="wrap reveal">
+    <div class="sec-head">
+      <div class="eyebrow">İletişim</div>
+      <h2>Bir fikir, bir iş birliği?</h2>
+      <p>Sorular ve iş birliği için Instagram üzerinden yazabilirsin.</p>
+    </div>
+    <div class="cta-row" style="justify-content:flex-start;margin-top:0">
+      <a class="btn btn-primary" href="https://www.instagram.com/wealthos.tr/" target="_blank" rel="noopener">Mesaj gönder</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/reel/1800502267695846/" target="_blank" rel="noopener">Facebook sayfası</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><b>NEXORA</b><span style="opacity:.5;margin-left:10px">Kadim hikâyeler. Modern strateji.</span></div>
+    <div class="foot-links">
+      <a href="#anlattiklarimiz">Anlattıklarımız</a>
+      <a href="#platformlar">Platformlar</a>
+      <a href="https://www.instagram.com/wealthos.tr/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div>© <span id="y">2026</span> Nexora · Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if (!('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
